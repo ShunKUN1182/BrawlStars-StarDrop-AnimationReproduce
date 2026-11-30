@@ -7,7 +7,25 @@
 .back_ground {
     width: 100vw;
     height: 100vh;
-    background: radial-gradient(#5ad838 0, #369722 100%);
+    /* background: radial-gradient(#5ad838 0, #3da804 100%); */
+    /* background: radial-gradient(#46a8fe 0, #0057f5 100%); */
+    background: radial-gradient(#46a8fe 0, #0057f5 100%);
+}
+
+.rarily_wrap {
+    display: flex;
+    justify-content: center;
+    padding-top: 10vh;
+    .rarily {
+        font-size: 100px;
+        transform: rotate(-3deg);
+        color: #6bf32e;
+        /* color: #cae0fd; */
+
+        -webkit-text-stroke: 12.5px #000;
+        paint-order: stroke fill;
+        text-shadow: -2px 9px 0.5px #000;
+    }
 }
 
 .clear_stars {
@@ -28,16 +46,31 @@
     bottom: 8vh;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
     transform: translateX(-50%);
     h2 {
-        transform: rotate(-0.75deg);
-        color: #fff;
-        -webkit-text-stroke: 5px #000;
-        paint-order: stroke fill;
-        text-shadow: -3px 5px 0.5px #000;
-        font-size: 40px;
-        letter-spacing: 1px;
+        display: inline;
+        position: relative;
+        width: 100%;
+        text-align: center;
+        height: 50px;
+        &::before {
+            content: "UPGRADE CHANCES";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            transform: rotate(-0.75deg);
+            color: #fff;
+            -webkit-text-stroke: 5px #000;
+            paint-order: stroke fill;
+            text-shadow: -3px 5px 0.5px #000;
+            font-size: 40px;
+            letter-spacing: 1px;
+            animation: rareChangeEffect 7.5s infinite;
+        }
     }
     div {
         display: flex;
@@ -98,6 +131,59 @@
             &::before {
                 display: none;
             }
+            &::after {
+                animation: rareChangeRotate 2.5s infinite linear;
+            }
         }
+    }
+}
+
+@keyframes rareChangeRotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(180deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes rareChangeEffect {
+    2% {
+        transform: rotate(-0.75deg) scale(1);
+        opacity: 1;
+        content: "UPGRADE CHANCES";
+    }
+    65% {
+        transform: rotate(-0.75deg) scale(1);
+        opacity: 1;
+        content: "UPGRADE CHANCES";
+    }
+    67% {
+        transform: rotate(-0.75deg) scale(0.6);
+        opacity: 0;
+        content: "";
+    }
+    69% {
+        transform: rotate(-0.75deg) scale(1);
+        opacity: 1;
+        content: "Tap! Tap! Tap!";
+    }
+    96% {
+        transform: rotate(-0.75deg) scale(1);
+        opacity: 1;
+        content: "Tap! Tap! Tap!";
+    }
+    98% {
+        transform: rotate(-0.75deg) scale(0.6);
+        opacity: 0;
+        content: "";
+    }
+    100% {
+        transform: rotate(-0.75deg) scale(1);
+        opacity: 1;
+        content: "UPGRADE CHANCES";
     }
 }
