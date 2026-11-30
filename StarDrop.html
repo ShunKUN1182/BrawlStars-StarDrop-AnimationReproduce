@@ -12,6 +12,7 @@
         />
         <link rel="stylesheet" href="css/ress.css" />
         <link rel="stylesheet" href="css/style.css" />
+        <script defer src="js/stars.js"></script>
         <script defer src="js/index.js"></script>
     </head>
     <body>
@@ -19,21 +20,14 @@
             <div class="rarily_wrap">
                 <h1 class="rarily">RARE</h1>
             </div>
-            <!-- <div class="clear_stars">
-                <span class="clear_star"></span>
-                <span class="clear_star"></span>
-                <span class="clear_star"></span>
-                <span class="clear_star"></span>
-                <span class="clear_star"></span>
-                <span class="clear_star"></span>
-                <span class="clear_star"></span>
-                <span class="clear_star"></span>
-            </div> -->
+            <div class="clear_stars" aria-hidden="true">
+                <div class="star_box" id="starBox"></div>
+            </div>
             <div class="rare_chance_wrap">
                 <h2 id="rareChancePopUp"></h2>
                 <div>
-                    <span class="active">?</span>
-                    <span></span>
+                    <span class="done"></span>
+                    <span class="active"></span>
                     <span></span>
                     <span></span>
                 </div>

@@ -7,9 +7,8 @@
 .back_ground {
     width: 100vw;
     height: 100vh;
-    /* background: radial-gradient(#5ad838 0, #3da804 100%); */
+    background: radial-gradient(#5ad838 0, #3da804 100%);
     /* background: radial-gradient(#46a8fe 0, #0057f5 100%); */
-    background: radial-gradient(#46a8fe 0, #0057f5 100%);
 }
 
 .rarily_wrap {
@@ -29,14 +28,59 @@
 }
 
 .clear_stars {
-    display: flex;
-    gap: 4vw;
-    .clear_star {
-        display: block;
-        width: 8vw;
-        height: 8vw;
-        background-color: #fff;
-        border-radius: 100%;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    .star_box {
+        display: flex;
+        flex-direction: column;
+        animation: starFall 60s linear infinite;
+        will-change: transform;
+        .star_track {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .star_wrap {
+            width: max-content;
+            display: flex;
+            gap: 100px;
+            transform: rotate(5deg);
+            div {
+                position: relative;
+                flex: 0 0 120px;
+                width: 120px;
+                height: 120px;
+                svg {
+                    display: block;
+                    width: 100%;
+                    height: 100%;
+                    opacity: 0.07;
+                    -webkit-mask-image: radial-gradient(circle, transparent 0 32%, #000 34%);
+                    mask-image: radial-gradient(circle, transparent 0 32%, #000 34%);
+                }
+            }
+        }
+        .star_track .star_wrap:nth-child(even) {
+            transform: rotate(5deg) translateX(-120px);
+        }
+    }
+}
+
+@keyframes starFall {
+    from {
+        transform: translateY(-50%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .clear_stars .star_box {
+        animation: none;
+        transform: translateY(-50%);
     }
 }
 
@@ -74,7 +118,7 @@
     }
     div {
         display: flex;
-        gap: 24px;
+        gap: 20px;
         justify-content: center;
         align-items: center;
         span {
@@ -120,6 +164,7 @@
             }
         }
         .active {
+            position: relative;
             transform: rotate(0);
             width: 56px;
             height: 56px;
@@ -129,10 +174,22 @@
             paint-order: stroke fill;
             border: #000 solid 3px;
             &::before {
-                display: none;
+                content: "?";
+                position: absolute;
+                left: 50%;
+                transform: translateX(-100%);
+                background: none;
             }
             &::after {
                 animation: rareChangeRotate 2.5s infinite linear;
+            }
+        }
+        .done {
+            &::before {
+                display: none;
+            }
+            &::after {
+                background: #2e2c3a;
             }
         }
     }
@@ -185,5 +242,14 @@
         transform: rotate(-0.75deg) scale(1);
         opacity: 1;
         content: "UPGRADE CHANCES";
+    }
+}
+
+@keyframes starTranslate {
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(100vh);
     }
 }
