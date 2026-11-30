@@ -1,7 +1,13 @@
+* {
+    font-family: "Lilita One", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
 .back_ground {
     width: 100vw;
     height: 100vh;
-    background-color: #369722;
+    background: radial-gradient(#5ad838 0, #369722 100%);
 }
 
 .clear_stars {
@@ -12,5 +18,129 @@
         width: 8vw;
         height: 8vw;
         background-color: #fff;
+        border-radius: 100%;
+    }
+}
+
+.rare_chance_wrap {
+    position: absolute;
+    left: 50%;
+    bottom: 8vh;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transform: translateX(-50%);
+    h2 {
+        transform: rotate(-0.75deg);
+        color: #fff;
+        -webkit-text-stroke: 5px #000;
+        paint-order: stroke fill;
+        text-shadow: -3px 5px 0.5px #000;
+        font-size: 40px;
+        letter-spacing: 1px;
+        animation: rareChangeEffect 7.5s infinite;
+    }
+    div {
+        display: flex;
+        gap: 24px;
+        justify-content: center;
+        align-items: center;
+        span {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 100%;
+            border: 2.8px solid #000;
+            transform: rotate(10deg);
+            filter: blur(0.25px);
+            &::before {
+                content: "";
+                position: absolute;
+                top: 4px;
+                left: 5px;
+                display: block;
+                width: 9px;
+                height: 13.5px;
+                background-color: #fff;
+                border: #000 solid 0px;
+                border-radius: 32px;
+                transform: rotate(-134deg);
+            }
+            &::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background: conic-gradient(
+                    #348ef2 0%,
+                    #dc41c7 25%,
+                    #eed34f 50%,
+                    #e42880 70%,
+                    #e42880 82%,
+                    #348ef2 100%
+                );
+                border-radius: 100%;
+                z-index: -100;
+            }
+        }
+        .active {
+            transform: rotate(0);
+            width: 56px;
+            height: 56px;
+            color: #fff;
+            font-size: 36px;
+            -webkit-text-stroke: 5px #000;
+            paint-order: stroke fill;
+            border: #000 solid 3px;
+            &::before {
+                display: none;
+            }
+            &::after {
+                animation: rareChangeRotate 2.5s infinite linear;
+            }
+        }
+    }
+}
+
+@keyframes rareChangeRotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(180deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes rareChangeEffect {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    63% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    66.6% {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    69% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    97% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0.7);
+        opacity: 0;
     }
 }
