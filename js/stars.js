@@ -21,7 +21,10 @@ function makeStarTrack() {
     const track = document.createElement("div");
     track.className = "star_track";
 
-    const rowCount = Math.ceil(window.innerHeight / 130) + 2;
+    let rowCount = Math.ceil(window.innerHeight / 130) + 2;
+    if (rowCount % 2 !== 0) {
+        rowCount += 1;
+    }
     const starsPerRow = Math.ceil(window.innerWidth / 220) + 2;
 
     for (let rowIndex = 0; rowIndex < rowCount; rowIndex += 1) {
