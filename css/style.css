@@ -7,8 +7,7 @@
 .back_ground {
     width: 100vw;
     height: 100vh;
-    background: radial-gradient(#5ad838 0, #3da804 100%);
-    /* background: radial-gradient(#46a8fe 0, #0057f5 100%); */
+    background: linear-gradient(#21ae22, #3cc434);
 }
 
 .rarily_wrap {
