@@ -7,7 +7,11 @@
 .back_ground {
     width: 100vw;
     height: 100vh;
-    background: linear-gradient(#21ae22, #3cc434);
+    background: linear-gradient(to bottom right, #21ae22, #4cc842);
+    /* background: linear-gradient(to bottom right, #0059f5, #0073fb);
+    background: linear-gradient(to bottom right, #a100ff, #d322fc);
+    background: linear-gradient(to bottom right, #b30315, #d81917);
+    background: linear-gradient(to bottom right, #feac02, #ffdb0c); */
 }
 
 .rarily_wrap {
@@ -18,8 +22,10 @@
         font-size: 100px;
         transform: rotate(-3deg);
         color: #6bf32e;
-        /* color: #cae0fd; */
-
+        /* color: #cae0fd;
+        color: #fec1ff;
+        color: #ffdec8;
+        color: #ffffab; */
         -webkit-text-stroke: 12.5px #000;
         paint-order: stroke fill;
         text-shadow: -2px 9px 0.5px #000;
