@@ -14,6 +14,20 @@
     /* background: linear-gradient(to bottom right, #feac02, #ffdb0c); */
 }
 
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+}
+
+body.is-finishing::after {
+    animation: screen_white 1.2s linear forwards;
+}
+
 .rarily_wrap {
     display: flex;
     justify-content: center;
@@ -38,7 +52,7 @@
     justify-content: center;
     align-items: center;
     position: relative;
-    animation: star_move infinite 5s;
+    animation: star_move infinite 2.5s;
     transition: 2s;
     perspective: 800px;
     .star_body {
@@ -46,7 +60,6 @@
         transform-style: preserve-3d;
         transition: 0.5s linear;
         position: relative;
-        /* animation: star_finish 1s forwards; */
         &::before {
             content: "";
             position: absolute;
@@ -59,6 +72,10 @@
             background: radial-gradient(#ffffd1, transparent 54%);
             z-index: -10000;
             animation: light_move 2.5s infinite;
+        }
+        svg path {
+            stroke: currentColor;
+            stroke-width: 3.5px;
         }
         .star_face {
             position: absolute;
@@ -362,13 +379,13 @@
 
 @keyframes star_move {
     0% {
-        transform: translateY(-5px);
+        transform: translateY(-4px);
     }
     50% {
-        transform: translateY(5px);
+        transform: translateY(4px);
     }
     100% {
-        transform: translateY(-5px);
+        transform: translateY(-4px);
     }
 }
 
@@ -390,6 +407,20 @@
     }
     to {
         transform: rotateY(360deg);
+    }
+}
+
+.back_ground.is-finishing .star_body {
+    animation: star_finish 1.2s forwards;
+}
+
+@keyframes screen_white {
+    0%,
+    80% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
     }
 }
 
@@ -459,7 +490,7 @@
     0% {
         transform: translateZ(0);
     }
-    30% {
+    35% {
         transform: translateZ(-700px) rotateZ(25deg);
     }
     100% {
