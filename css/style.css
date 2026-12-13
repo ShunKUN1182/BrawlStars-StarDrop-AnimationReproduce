@@ -41,16 +41,12 @@
     animation: star_move infinite 5s;
     transition: 2s;
     perspective: 800px;
-    &:hover {
-        .star_body {
-            transform: rotateY(360deg);
-        }
-    }
     .star_body {
         transform-origin: center;
         transform-style: preserve-3d;
         transition: 0.5s linear;
         position: relative;
+        /* animation: star_finish 1s forwards; */
         &::before {
             content: "";
             position: absolute;
@@ -101,6 +97,14 @@
                 height: 44px;
                 background-color: #222;
                 border-radius: 0 0 100% 100%;
+            }
+        }
+    }
+    &.is-tapped {
+        .star_body {
+            animation: star_tap 0.25s;
+            &::before {
+                animation: light_tap 0.6s ease-in;
             }
         }
     }
@@ -380,6 +384,27 @@
     }
 }
 
+@keyframes star_tap {
+    from {
+        transform: rotateY(0deg);
+    }
+    to {
+        transform: rotateY(360deg);
+    }
+}
+
+@keyframes light_tap {
+    from {
+        transform: translateX(-50%) translateY(-50%) scale(1);
+    }
+    35% {
+        transform: translateX(-50%) translateY(-50%) scale(1.6);
+    }
+    to {
+        transform: translateX(-50%) translateY(-50%) scale(1);
+    }
+}
+
 @keyframes star_blink {
     0% {
         border-radius: 100%;
@@ -427,5 +452,17 @@
     }
     100% {
         transform: scale(1);
+    }
+}
+
+@keyframes star_finish {
+    0% {
+        transform: translateZ(0);
+    }
+    30% {
+        transform: translateZ(-700px) rotateZ(25deg);
+    }
+    100% {
+        transform: translateZ(700px) rotateZ(-5deg);
     }
 }
