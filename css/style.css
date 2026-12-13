@@ -32,6 +32,12 @@
     }
 }
 
+.star_wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .clear_stars {
     position: absolute;
     inset: 0;
