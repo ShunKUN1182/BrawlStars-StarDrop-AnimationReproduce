@@ -25,7 +25,7 @@ body::after {
 }
 
 body.is-finishing::after {
-    animation: screen_white 1.2s linear forwards;
+    animation: screen_white 0.8s linear forwards;
 }
 
 .rarily_wrap {
@@ -411,7 +411,7 @@ body.is-finishing::after {
 }
 
 .back_ground.is-finishing .star_body {
-    animation: star_finish 1.2s forwards;
+    animation: star_finish 0.8s forwards;
 }
 
 @keyframes screen_white {
@@ -491,7 +491,7 @@ body.is-finishing::after {
         transform: translateZ(0);
     }
     35% {
-        transform: translateZ(-700px) rotateZ(25deg);
+        transform: translateZ(-700px) rotateZ(18deg);
     }
     100% {
         transform: translateZ(700px) rotateZ(-5deg);
