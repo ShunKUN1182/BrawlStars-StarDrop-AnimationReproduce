@@ -17,7 +17,8 @@
 .rarily_wrap {
     display: flex;
     justify-content: center;
-    padding-top: 10vh;
+    padding-top: 8vh;
+    padding-bottom: 2vh;
     .rarily {
         font-size: 100px;
         transform: rotate(-3deg);
@@ -38,41 +39,57 @@
     align-items: center;
     position: relative;
     animation: star_move infinite 5s;
-    .star_face {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 224px;
-        height: 224px;
-        background: linear-gradient(to top right, #f3b93e, #ffff85);
-        border-radius: 100%;
-        border: 10px solid #222;
-        .star_eye {
-            display: flex;
+    transition: 2s;
+    perspective: 800px;
+    &:hover {
+        .star_body {
+            transform: rotateY(360deg);
+        }
+    }
+    .star_body {
+        transform-origin: center;
+        transform-style: preserve-3d;
+        transition: 0.5s linear;
+        path {
+            border: 5px solid #222;
+        }
+        .star_face {
             position: absolute;
-            top: 40%;
-            transform: translateY(-50%);
-            width: 60px;
-            height: 60px;
-            background-color: #222;
-            border-radius: 100%;
-        }
-        .star_left_eye {
-            left: 12.5%;
-        }
-        .star_right_eye {
-            right: 12.5%;
-        }
-        .star_mouth {
-            display: block;
-            position: absolute;
-            bottom: 25%;
+            top: 50%;
             left: 50%;
-            transform: translateY(50%) translateX(-50%);
-            width: 64px;
-            height: 44px;
-            background-color: #222;
-            border-radius: 0 0 100% 100%;
+            transform: translateY(-50%) translateX(-50%);
+            width: 224px;
+            height: 224px;
+            background: linear-gradient(to top right, #f3b93e, #ffff85);
+            border-radius: 100%;
+            border: 10px solid #222;
+            .star_eye {
+                display: flex;
+                position: absolute;
+                top: 40%;
+                transform: translateY(-50%);
+                width: 60px;
+                height: 60px;
+                background-color: #222;
+                border-radius: 100%;
+            }
+            .star_left_eye {
+                left: 12.5%;
+            }
+            .star_right_eye {
+                right: 12.5%;
+            }
+            .star_mouth {
+                display: block;
+                position: absolute;
+                bottom: 25%;
+                left: 50%;
+                transform: translateY(50%) translateX(-50%);
+                width: 64px;
+                height: 44px;
+                background-color: #222;
+                border-radius: 0 0 100% 100%;
+            }
         }
     }
     /* path {
