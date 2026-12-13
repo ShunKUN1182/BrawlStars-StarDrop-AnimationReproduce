@@ -36,6 +36,36 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    position: relative;
+    .star_face {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 224px;
+        height: 224px;
+        background: linear-gradient(to top right, #f3b93e, #ffff85);
+        border-radius: 100%;
+        border: 10px solid #222;
+        .star_eye {
+            display: flex;
+            position: absolute;
+            top: 40%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background-color: #222;
+            border-radius: 100%;
+        }
+        .star_left_eye {
+            left: 12.5%;
+        }
+        .star_right_eye {
+            right: 12.5%;
+        }
+    }
+    /* path {
+        background: linear-gradient(to top left, #df782b, #ffff85);
+    } */
 }
 
 .clear_stars {
