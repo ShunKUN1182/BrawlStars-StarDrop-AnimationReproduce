@@ -50,8 +50,19 @@
         transform-origin: center;
         transform-style: preserve-3d;
         transition: 0.5s linear;
-        path {
-            border: 5px solid #222;
+        position: relative;
+        &::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-50%);
+            width: 250%;
+            height: 150%;
+            border-radius: 100%;
+            background: radial-gradient(#ffffd1, transparent 54%);
+            z-index: -10000;
+            animation: light_move 2.5s infinite;
         }
         .star_face {
             position: absolute;
@@ -334,5 +345,17 @@
     }
     100% {
         transform: translateY(-5px);
+    }
+}
+
+@keyframes light_move {
+    0% {
+        transform: translateX(-50%) translateY(-50%) scale(0.85);
+    }
+    50% {
+        transform: translateX(-50%) translateY(-50%) scale(1);
+    }
+    100% {
+        transform: translateX(-50%) translateY(-50%) scale(0.85);
     }
 }

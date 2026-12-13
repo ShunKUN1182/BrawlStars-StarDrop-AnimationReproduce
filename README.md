@@ -23,3 +23,6 @@ color: #ffdec8;
 LEGENDARY 確率2%
 background: linear-gradient(to bottom right, #feac02, #ffdb0c); */
 color: #ffffab; */
+
+
+タップした瞬間、star_bodyのbefore要素に対してtransform scale 1.8倍を与える。(一瞬だけ大きくなり、その後すぐまた戻る)
