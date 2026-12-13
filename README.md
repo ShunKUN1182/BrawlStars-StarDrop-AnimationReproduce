@@ -1,6 +1,6 @@
 # BrawlStars-StarDrop-AnimationReproduce
-ブロスタのスタードロップを再現する試みです。頑張ります。
 
+ブロスタのスタードロップを再現する試みです。頑張ります。
 
 各レアリティの出現率と色は以下の通り↓
 
@@ -16,13 +16,10 @@ EPIC 確率15%
 background: linear-gradient(to bottom right, #a100ff, #d322fc);
 color: #fec1ff;
 
-MATHIC 確率5%
+MYTHIC 確率5%
 background: linear-gradient(to bottom right, #b30315, #d81917);
 color: #ffdec8;
 
 LEGENDARY 確率2%
-background: linear-gradient(to bottom right, #feac02, #ffdb0c); */
-color: #ffffab; */
-
-
-タップした瞬間、star_bodyのbefore要素に対してtransform scale 1.8倍を与える。(一瞬だけ大きくなり、その後すぐまた戻る)
+background: linear-gradient(to bottom right, #feac02, #ffdb0c); \_/
+color: #ffffab;

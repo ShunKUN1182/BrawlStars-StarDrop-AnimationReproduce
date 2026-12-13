@@ -8,6 +8,7 @@
     width: 100vw;
     height: 100vh;
     background: linear-gradient(to bottom right, #21ae22, #4cc842);
+    transition: background 0.35s ease;
     /* background: linear-gradient(to bottom right, #0059f5, #0073fb); */
     /* background: linear-gradient(to bottom right, #a100ff, #d322fc); */
     /* background: linear-gradient(to bottom right, #b30315, #d81917); */
@@ -34,9 +35,10 @@ body.is-finishing::after {
     padding-top: 8vh;
     padding-bottom: 2vh;
     .rarily {
-        font-size: 100px;
+        font-size: clamp(42px, 10vw, 100px);
         transform: rotate(-3deg);
         color: #6bf32e;
+        transition: color 0.35s ease;
         /* color: #cae0fd; */
         /* color: #fec1ff; */
         /* color: #ffdec8; */
@@ -490,8 +492,14 @@ body.is-finishing::after {
     0% {
         transform: translateZ(0);
     }
-    35% {
+    30% {
         transform: translateZ(-700px) rotateZ(18deg);
+    }
+    35% {
+        transform: translateZ(-700px) rotateZ(21deg);
+    }
+    40% {
+        transform: translateZ(-700px) rotateZ(15deg);
     }
     100% {
         transform: translateZ(700px) rotateZ(-5deg);
