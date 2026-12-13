@@ -36,35 +36,69 @@ const rarities = [
     },
 ];
 let tapCount = 0;
-let currentRarity = 0;
 
-function rollRarity() {
+function getRandomInt(max) {
+    return Math.floor(Math.random() * max);
+}
+
+function drawFinalRarity() {
     const roll = Math.random() * 100;
     let boundary = 0;
-    const rolledRarity = rarities.findIndex((rarity) => {
+    return rarities.findIndex((rarity) => {
         boundary += rarity.chance;
         return roll < boundary;
     });
-
-    if (rolledRarity > currentRarity) {
-        currentRarity = rolledRarity;
-        const rarity = rarities[currentRarity];
-        rarityTitle.textContent = rarity.name;
-        rarityTitle.style.color = rarity.color;
-        background.style.background = rarity.background;
-
-        if (currentRarity === rarities.length - 1) {
-            tapCount = steps.length - 1;
-            progress.classList.add("is-ready");
-        }
-    }
 }
+
+function makeRaritySchedule(finalRarity) {
+    if (finalRarity === 0) return new Map();
+
+    const finalRevealTap = getRandomInt(steps.length) + 1;
+    const possibleIntermediates = Array.from(
+        { length: finalRarity - 1 },
+        (_, index) => index + 1,
+    );
+    const maxIntermediates = Math.min(
+        possibleIntermediates.length,
+        finalRevealTap - 1,
+    );
+    const intermediateCount = getRandomInt(maxIntermediates + 1);
+    const intermediateRarities = possibleIntermediates
+        .sort(() => Math.random() - 0.5)
+        .slice(0, intermediateCount)
+        .sort((a, b) => a - b);
+    const intermediateTaps = Array.from(
+        { length: finalRevealTap - 1 },
+        (_, index) => index + 1,
+    )
+        .sort(() => Math.random() - 0.5)
+        .slice(0, intermediateCount)
+        .sort((a, b) => a - b);
+    const schedule = new Map();
+
+    intermediateTaps.forEach((tap, index) => {
+        schedule.set(tap, intermediateRarities[index]);
+    });
+    schedule.set(finalRevealTap, finalRarity);
+
+    return schedule;
+}
+
+function showRarity(rarityIndex) {
+    const rarity = rarities[rarityIndex];
+    rarityTitle.textContent = rarity.name;
+    rarityTitle.style.color = rarity.color;
+    background.style.background = rarity.background;
+}
+
+const finalRarity = drawFinalRarity();
+const raritySchedule = makeRaritySchedule(finalRarity);
 
 document.addEventListener("click", () => {
     if (progress.classList.contains("is-ready")) {
         if (document.body.classList.contains("is-finishing")) return;
 
-        document.querySelector(".back_ground").classList.add("is-finishing");
+        background.classList.add("is-finishing");
         document.body.classList.add("is-finishing");
         return;
     }
@@ -74,10 +108,14 @@ document.addEventListener("click", () => {
     star.classList.remove("is-tapped");
     void star.offsetWidth;
     star.classList.add("is-tapped");
-    rollRarity();
 
-    if (progress.classList.contains("is-ready")) {
-        return;
+    const scheduledRarity = raritySchedule.get(tapCount);
+    if (scheduledRarity !== undefined) {
+        showRarity(scheduledRarity);
+        if (scheduledRarity === rarities.length - 1) {
+            progress.classList.add("is-ready");
+            return;
+        }
     }
 
     if (tapCount === steps.length) {
