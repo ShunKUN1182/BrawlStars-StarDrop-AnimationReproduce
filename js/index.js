@@ -1,27 +1,19 @@
-// const rareChancePopUp = document.querySelector("#rareChancePopUp");
-// console.log(rareChancePopUp);
-// const originalText = "UPGRADE CHANCES";
-// const changedText = "Tap! Tap! Tap!";
+const progress = document.querySelector(".rare_chance_wrap");
+const steps = [...progress.querySelectorAll("div span")];
+let tapCount = 0;
 
-// let isStopped = false;
+document.addEventListener("click", () => {
+    if (progress.classList.contains("is-ready")) return;
 
-// function startLoop() {
-//     if (isStopped) {
-//         return;
-//     }
-//     setTimeout(() => {
-//         if (isStopped) {
-//             return;
-//         }
-//         rareChancePopUp.textContent = changedText;
-//         setTimeout(() => {
-//             if (isStopped) {
-//                 return;
-//             }
-//             rareChancePopUp.textContent = originalText;
-//             startLoop();
-//         }, 2500);
-//     }, 5000);
-// }
+    tapCount += 1;
 
-// startLoop();
+    if (tapCount === steps.length) {
+        progress.classList.add("is-ready");
+        return;
+    }
+
+    steps.forEach((step, index) => {
+        step.classList.toggle("done", index < tapCount);
+        step.classList.toggle("active", index === tapCount);
+    });
+});

@@ -8,10 +8,10 @@
     width: 100vw;
     height: 100vh;
     background: linear-gradient(to bottom right, #21ae22, #4cc842);
-    /* background: linear-gradient(to bottom right, #0059f5, #0073fb);
-    background: linear-gradient(to bottom right, #a100ff, #d322fc);
-    background: linear-gradient(to bottom right, #b30315, #d81917);
-    background: linear-gradient(to bottom right, #feac02, #ffdb0c); */
+    /* background: linear-gradient(to bottom right, #0059f5, #0073fb); */
+    /* background: linear-gradient(to bottom right, #a100ff, #d322fc); */
+    /* background: linear-gradient(to bottom right, #b30315, #d81917); */
+    /* background: linear-gradient(to bottom right, #feac02, #ffdb0c); */
 }
 
 .rarily_wrap {
@@ -23,10 +23,10 @@
         font-size: 100px;
         transform: rotate(-3deg);
         color: #6bf32e;
-        /* color: #cae0fd;
-        color: #fec1ff;
-        color: #ffdec8;
-        color: #ffffab; */
+        /* color: #cae0fd; */
+        /* color: #fec1ff; */
+        /* color: #ffdec8; */
+        /* color: #ffffab; */
         -webkit-text-stroke: 12.5px #000;
         paint-order: stroke fill;
         text-shadow: -2px 9px 0.5px #000;
@@ -177,7 +177,7 @@
     gap: 20px;
     width: 100%;
     transform: translateX(-50%);
-    h2 {
+    #rareChancePopUp {
         display: inline;
         position: relative;
         width: 100%;
@@ -197,6 +197,25 @@
             font-size: 40px;
             letter-spacing: 1px;
             animation: rareChangeEffect 7.5s infinite;
+        }
+    }
+    #starOpenPopUp {
+        display: none;
+        color: #fff;
+        -webkit-text-stroke: 5px #000;
+        paint-order: stroke fill;
+        text-shadow: -3px 5px 0.5px #000;
+        font-size: 40px;
+        letter-spacing: 1px;
+        animation: openPopUp 2s infinite;
+    }
+    &.is-ready {
+        #rareChancePopUp,
+        div {
+            display: none;
+        }
+        #starOpenPopUp {
+            display: block;
         }
     }
     div {
@@ -354,7 +373,7 @@
         transform: translateX(-50%) translateY(-50%) scale(0.85);
     }
     50% {
-        transform: translateX(-50%) translateY(-50%) scale(1.1);
+        transform: translateX(-50%) translateY(-50%) scale(1);
     }
     100% {
         transform: translateX(-50%) translateY(-50%) scale(0.85);
@@ -381,5 +400,32 @@
     100% {
         border-radius: 100%;
         height: 60px;
+    }
+}
+
+@keyframes openPopUp {
+    0% {
+        transform: scale(1);
+    }
+    10% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.1);
+    }
+    40% {
+        transform: scale(1);
+    }
+    60% {
+        transform: scale(1);
+    }
+    75% {
+        transform: scale(1.1);
+    }
+    90% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1);
     }
 }
