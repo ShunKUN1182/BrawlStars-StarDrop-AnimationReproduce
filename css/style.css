@@ -83,6 +83,7 @@
                 height: 60px;
                 background-color: #222;
                 border-radius: 100%;
+                animation: star_blink 4s infinite;
             }
             .star_left_eye {
                 left: 12.5%;
@@ -353,9 +354,32 @@
         transform: translateX(-50%) translateY(-50%) scale(0.85);
     }
     50% {
-        transform: translateX(-50%) translateY(-50%) scale(1);
+        transform: translateX(-50%) translateY(-50%) scale(1.1);
     }
     100% {
         transform: translateX(-50%) translateY(-50%) scale(0.85);
+    }
+}
+
+@keyframes star_blink {
+    0% {
+        border-radius: 100%;
+        height: 60px;
+    }
+    90% {
+        border-radius: 100%;
+        height: 60px;
+    }
+    93% {
+        border-radius: 50%;
+        height: 10px;
+    }
+    96% {
+        border-radius: 100%;
+        height: 60px;
+    }
+    100% {
+        border-radius: 100%;
+        height: 60px;
     }
 }
