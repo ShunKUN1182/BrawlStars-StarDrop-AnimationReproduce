@@ -176,10 +176,10 @@ body.is-finishing::after {
 
 @keyframes starFall {
     from {
-        transform: translateY(-50%);
+        transform: translateY(0);
     }
     to {
-        transform: translateY(0);
+        transform: translateY(-50%);
     }
 }
 
@@ -381,13 +381,13 @@ body.is-finishing::after {
 
 @keyframes star_move {
     0% {
-        transform: translateY(-4px);
+        transform: translateY(-6px);
     }
     50% {
-        transform: translateY(4px);
+        transform: translateY(6px);
     }
     100% {
-        transform: translateY(-4px);
+        transform: translateY(-6px);
     }
 }
 
